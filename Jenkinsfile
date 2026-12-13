@@ -10,6 +10,14 @@ pipeline {
         disableConcurrentBuilds()
     }
 
+    parameters {
+        choice(
+            name: 'APP_MESSAGE',
+            choices: ['Grupa-A', 'Grupa-B'],
+            description: 'Komunikat aplikacji'
+        )
+    }
+
     environment {
         DOCKER_IMAGE = "dim-python:${env.BUILD_NUMBER}"
         DOCKER_HOST = 'unix:///Users/art3rn/.docker/run/docker.sock'

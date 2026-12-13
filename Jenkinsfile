@@ -1,3 +1,7 @@
+def runCommand(String command, boolean returnStatus = false) {
+    return sh(script: command, returnStatus: returnStatus)
+}
+
 pipeline {
     agent any
 

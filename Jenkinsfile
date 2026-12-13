@@ -58,5 +58,17 @@ pipeline {
                 }
             }
         }
+
+        stage('Sprawdzenie HTTP') {
+            steps {
+                retry(5) {
+                    sleep time: 2, unit: 'SECONDS'
+
+                    script {
+                        runCommand('docker exec dim-python-demo python smoke_test.py')
+                    }
+                }
+            }
+        }
     }
 }

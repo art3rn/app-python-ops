@@ -71,4 +71,14 @@ pipeline {
             }
         }
     }
+
+    post {
+        always {
+            script {
+                runCommand('docker logs dim-python-demo > container.log 2>&1', true)
+            }
+
+            archiveArtifacts artifacts: 'container.log', allowEmptyArchive: true
+        }
+    }
 }

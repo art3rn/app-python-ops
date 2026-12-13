@@ -53,7 +53,7 @@ pipeline {
             steps {
                 script {
                     runCommand('docker rm -f dim-python-demo', true)
-                    runCommand("docker run -d --name dim-python-demo -p 127.0.0.1:5010:5000 ${env.DOCKER_IMAGE}")
+                    runCommand("docker run -d --name dim-python-demo -p 127.0.0.1:5010:5000 -e APP_MESSAGE=${params.APP_MESSAGE} ${env.DOCKER_IMAGE}")
                 }
             }
         }

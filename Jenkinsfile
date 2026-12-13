@@ -32,5 +32,13 @@ pipeline {
                 }
             }
         }
+
+        stage('Testy') {
+            steps {
+                script {
+                    runCommand("docker run --rm ${env.DOCKER_IMAGE} python test_app.py")
+                }
+            }
+        }
     }
 }

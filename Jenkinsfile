@@ -42,6 +42,14 @@ pipeline {
             }
         }
 
+        stage('Uzytkownik obrazu') {
+            steps {
+                script {
+                    runCommand("docker run --rm ${env.DOCKER_IMAGE} id")
+                }
+            }
+        }
+
         stage('Testy') {
             steps {
                 script {
